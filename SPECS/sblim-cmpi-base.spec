@@ -1,6 +1,6 @@
 Name:           sblim-cmpi-base
 Version:        1.6.4
-Release:        13%{?dist}
+Release:        14%{?dist}
 Summary:        SBLIM CMPI Base Providers
 
 License:        EPL-1.0
@@ -19,6 +19,9 @@ Patch5:         sblim-cmpi-base-1.6.4-prov-reg-sfcb-systemd.patch
 Patch6:         sblim-cmpi-base-1.6.4-list-lib-dependencies.patch
 # Patch7: don't install COPYING with license, included through %%license
 Patch7:         sblim-cmpi-base-1.6.4-dont-install-license.patch
+# Patch8: fixes getting of InstallDate property, improves it to work
+#   on non en_US locales and updates support for Fedora
+Patch8:         sblim-cmpi-base-1.6.4-fix-get-os-install-date.patch
 Requires:       cim-server sblim-indication_helper
 BuildRequires:  perl-generators
 BuildRequires:  sblim-cmpi-devel sblim-indication_helper-devel
@@ -60,6 +63,7 @@ autoreconf --install --force
 %patch5 -p1 -b .prov-reg-sfcb-systemd
 %patch6 -p1 -b .list-lib-dependencies
 %patch7 -p1 -b .dont-install-license
+%patch8 -p1 -b .fix-get-os-install-date
 
 %build
 %configure TESTSUITEDIR=%{_datadir}/sblim-testsuite --disable-static
@@ -112,6 +116,11 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/cmpi/*a
 %postun -p /sbin/ldconfig
 
 %changelog
+* Tue Feb 04 2020 Vitezslav Crhonek <vcrhonek@redhat.com> - 1.6.4-14
+- Fix getting of InstallDate property, improve it to work on non en_US locales
+  and update support for recent Fedora distributions
+  Resolves: #1776670
+
 * Mon Aug 05 2019 Vitezslav Crhonek <vcrhonek@redhat.com> - 1.6.4-13
 - Rebuild
 
